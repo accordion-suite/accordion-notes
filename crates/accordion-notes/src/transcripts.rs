@@ -429,7 +429,7 @@ fn require_admin(me: &SignedIn) -> Result<(), ApiError> {
     }
     Err(ApiError::new(
         StatusCode::FORBIDDEN,
-        "Only admins can turn transcripts on or off. Ask your admin.",
+        "Only admins can turn transcripts on or off.",
     ))
 }
 

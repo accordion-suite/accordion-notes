@@ -370,7 +370,7 @@ async fn links_to(state: &NotesState, id: ItemId, target: &str) -> Result<bool, 
 fn not_found() -> ApiError {
     ApiError::new(
         StatusCode::NOT_FOUND,
-        "This picture or memo isn't in Notes anymore. It may have been moved out of the Notes folder or deleted.",
+        "This picture or memo isn't in Notes anymore. It may have been moved or deleted.",
     )
 }
 
@@ -462,7 +462,7 @@ pub(crate) async fn image(
                 Some(thumbnail.map(|thumbnail| thumbnail.path).ok_or_else(|| {
                     ApiError::new(
                         StatusCode::NOT_FOUND,
-                        "Accordion is still making a picture of this photo. Try again in a minute.",
+                        "Accordion is still preparing this photo. Try again in a minute.",
                     )
                 })?),
             ),

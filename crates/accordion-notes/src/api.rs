@@ -664,7 +664,7 @@ async fn update(
                 if access < Access::Editor {
                     return Err(ApiError::new(
                         StatusCode::FORBIDDEN,
-                        "You can see this note, but not change it. Ask its owner to make you an editor.",
+                        "You can only view this note. Ask its owner to make you an editor.",
                     ));
                 }
                 change_note(&state, &me, item, change).await?
@@ -1127,8 +1127,8 @@ fn invalid_reminder(invalid: Invalid) -> ApiError {
         match invalid {
             Invalid::Time => "Pick a date and time for the reminder.",
             Invalid::Zone => {
-                "Accordion doesn't recognize this device's time zone. Check the time zone in \
-                 its settings, then try again."
+                "Accordion doesn't recognize this device's time zone. Check it in the device's \
+                 settings."
             }
             Invalid::Repeat => "A reminder can repeat daily, weekly, monthly, or yearly.",
         },
