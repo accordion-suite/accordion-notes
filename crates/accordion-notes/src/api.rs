@@ -118,7 +118,9 @@ struct PersonView {
 fn access_name(access: Access) -> &'static str {
     match access {
         Access::Owner => "owner",
-        Access::Editor => "editor",
+        // A manager shares a note from Drive, and edits it here as an
+        // editor does.
+        Access::Manager | Access::Editor => "editor",
         // Notes have no comments, so a commenter only views them.
         Access::Commenter | Access::Viewer => "viewer",
     }
