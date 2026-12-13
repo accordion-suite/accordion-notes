@@ -10,6 +10,7 @@ use accordion_core::db::Database;
 use accordion_core::events::Events;
 use accordion_core::identity::{AuthMethod, Client, Identity, NewUser};
 use accordion_core::live::Live;
+use accordion_core::packs::Packs;
 use accordion_core::storage::Storage;
 use accordion_core::takeout::imports::{Import, State};
 use accordion_core::takeout::{self, Imports, Take, Takeout};
@@ -96,9 +97,11 @@ async fn start() -> Server {
         transcripts: Transcripts::canned(db.clone(), storage.clone(), dir.path(), |_| None)
             .await
             .unwrap(),
-        live: Live::new(db, &identity),
+        live: Live::new(db.clone(), &identity),
         link_origin: watch::channel(None).1,
         takeout: imports.clone(),
+        // Notes uses no packs.
+        packs: Packs::canned(db, dir.path()).await.unwrap(),
     };
     let (stop, stopping) = watch::channel(false);
     let started = Notes
