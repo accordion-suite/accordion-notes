@@ -105,6 +105,8 @@ pub async fn start() -> Server {
         .unwrap(),
         live: Live::new(db.clone(), &identity),
         link_origin: watch::channel(None).1,
+        server_address: watch::channel(None).1,
+        internet: std::sync::Arc::new(accordion_module::internet::Offline),
         takeout,
         // Notes uses no packs.
         packs: Packs::canned(db, dir.path()).await.unwrap(),
