@@ -884,9 +884,8 @@ mod live {
         assert_eq!(sam.text("front"), "---\ncolor: yellow\n---\n");
 
         sam.type_at_end(" and eggs").await;
-        tokio::time::sleep(Duration::from_millis(600)).await;
         assert_eq!(
-            server.file_text(&id).await,
+            super::wait_for_text(&server, &id, "Milk and eggs").await,
             "---\ncolor: yellow\n---\nMilk and eggs"
         );
 
