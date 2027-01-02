@@ -5,7 +5,7 @@ version = 4
 [[package]]
 name = "accordion-core"
 version = "0.1.0"
-source = "git+https://github.com/accordion-suite/accordion-core#a5ff2ef2ae763bc9b5c62b222c92b64baa63e46d"
+source = "git+https://github.com/accordion-suite/accordion-core#fb4f3cda0514d1b79bf240be19d0b0bcac706aa8"
 dependencies = [
  "accordion-sandbox",
  "accordion-types",
@@ -37,7 +37,7 @@ dependencies = [
 [[package]]
 name = "accordion-module"
 version = "0.1.0"
-source = "git+https://github.com/accordion-suite/accordion-core#a5ff2ef2ae763bc9b5c62b222c92b64baa63e46d"
+source = "git+https://github.com/accordion-suite/accordion-core#fb4f3cda0514d1b79bf240be19d0b0bcac706aa8"
 dependencies = [
  "accordion-core",
  "accordion-types",
@@ -74,7 +74,7 @@ dependencies = [
 [[package]]
 name = "accordion-sandbox"
 version = "0.1.0"
-source = "git+https://github.com/accordion-suite/accordion-core#a5ff2ef2ae763bc9b5c62b222c92b64baa63e46d"
+source = "git+https://github.com/accordion-suite/accordion-core#fb4f3cda0514d1b79bf240be19d0b0bcac706aa8"
 dependencies = [
  "landlock",
  "libc",
@@ -87,7 +87,7 @@ dependencies = [
 [[package]]
 name = "accordion-types"
 version = "0.1.0"
-source = "git+https://github.com/accordion-suite/accordion-core#a5ff2ef2ae763bc9b5c62b222c92b64baa63e46d"
+source = "git+https://github.com/accordion-suite/accordion-core#fb4f3cda0514d1b79bf240be19d0b0bcac706aa8"
 dependencies = [
  "serde",
  "uuid",
@@ -1083,9 +1083,9 @@ dependencies = [
 
 [[package]]
 name = "quick-xml"
-version = "0.42.0"
+version = "0.43.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41b1177fdf999d2321d3fb46ff47159d9c1fb9ad66a4879f8c50a0b504615e9b"
+checksum = "d2163a4eb88ec81db00536d33b0a98bc395555c95c6df9da1e5e12b9733b40d7"
 dependencies = [
  "memchr",
 ]
@@ -1567,9 +1567,9 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tokio"
-version = "1.55.0"
+version = "1.55.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
+checksum = "a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec"
 dependencies = [
  "bytes",
  "libc",
